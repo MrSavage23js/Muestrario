@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marlowe & Vance, Consultora legal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2528;
+    --ink-dim:#5B656B;
+    --paper:#F7F7F5;
+    --line:#DEE1DF;
+    --accent:#2F5D62;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 32px;}
+
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(247,247,245,.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:960px; margin:0 auto; padding:22px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{font-size:17px; font-weight:600; letter-spacing:-.01em;}
+  .back{
+    font-size:13px; color:var(--ink-dim); text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .back:hover{color:var(--ink);}
+
+  .hero{padding:88px 32px 0; max-width:960px; margin:0 auto;}
+  .hero h1{
+    font-size:clamp(2rem, 4.2vw, 3rem);
+    line-height:1.15; font-weight:600; letter-spacing:-.01em;
+    max-width:18ch; margin:0 0 22px;
+  }
+  .hero p{
+    max-width:52ch; font-size:1.05rem; line-height:1.6; color:var(--ink-dim);
+    margin:0 0 32px;
+  }
+  .cta{
+    display:inline-block; background:var(--accent); color:#fff;
+    text-decoration:none; font-size:14px; font-weight:500;
+    padding:13px 24px; border-radius:3px;
+    transition:background .15s ease;
+  }
+  .cta:hover{background:#264c50;}
+
+  .hero-image{margin:56px 0 0; aspect-ratio:16/8; overflow:hidden;}
+  .hero-image img{width:100%; height:100%; object-fit:cover;}
+
+  section{padding:72px 32px;}
+  .section-inner{max-width:960px; margin:0 auto;}
+  h2{font-size:1.5rem; font-weight:600; letter-spacing:-.01em; margin:0 0 28px;}
+
+  .practice-list{border-top:1px solid var(--line);}
+  .practice-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:24px;
+    padding:22px 0; border-bottom:1px solid var(--line);
+  }
+  .practice-row h3{font-size:1.05rem; font-weight:500; margin:0;}
+  .practice-row span{font-size:.9rem; color:var(--ink-dim); text-align:right; max-width:32ch;}
+
+  .split{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+  }
+  .split img{aspect-ratio:4/3; object-fit:cover; border-radius:3px;}
+  .split p{color:var(--ink-dim); line-height:1.65; font-size:1rem;}
+
+  .contact{background:var(--ink); color:#fff;}
+  .contact h2{color:#fff;}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px; font-size:.95rem;}
+  .contact-grid dt{color:#9AA6A9; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px;}
+  .contact-grid dd{margin:0;}
+
+  footer{padding:26px 32px; text-align:center; font-size:12.5px; color:var(--ink-dim);}
+
+  @media (max-width:720px){
+    .hero{padding-top:56px;}
+    section{padding:48px 20px;}
+    .nav{padding:18px 20px;}
+    .split{grid-template-columns:1fr; gap:28px;}
+    .practice-row{flex-direction:column; gap:6px;}
+    .practice-row span{text-align:left; max-width:none;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <span class="logo">Marlowe &amp; Vance</span>
+    <a class="back" href="../index.html">&larr; Volver al muestrario</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:0;">
+    <h1>Asesoría legal clara, sin vueltas.</h1>
+    <p>Marlowe &amp; Vance acompaña a empresas medianas en derecho corporativo, contratos y disputas comerciales desde 2011.</p>
+    <a class="cta" href="#contacto">Agendar una consulta</a>
+    <div class="hero-image">
+      <img src="../assets/images/marlowe/hero.jpg" alt="Edificio de oficinas moderno de fachada de vidrio">
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <h2>Áreas de práctica</h2>
+      <div class="practice-list">
+        <div class="practice-row">
+          <h3>Derecho corporativo</h3>
+          <span>Constitución de sociedades, gobierno corporativo, fusiones</span>
+        </div>
+        <div class="practice-row">
+          <h3>Contratos comerciales</h3>
+          <span>Negociación y redacción para proveedores y clientes</span>
+        </div>
+        <div class="practice-row">
+          <h3>Resolución de disputas</h3>
+          <span>Mediación y litigio comercial</span>
+        </div>
+        <div class="practice-row">
+          <h3>Cumplimiento normativo</h3>
+          <span>Auditorías internas y políticas de compliance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#EFEFEC;">
+    <div class="section-inner split">
+      <img src="../assets/images/marlowe/boardroom.webp" alt="Sala de reuniones minimalista">
+      <div>
+        <h2>Un equipo pequeño, decisiones rápidas</h2>
+        <p>Trabajamos con un número limitado de clientes a la vez. Eso significa que quien firma el contrato es quien responde tu correo al día siguiente, no un asistente distinto cada vez.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="section-inner">
+      <h2>Hablemos</h2>
+      <dl class="contact-grid">
+        <div>
+          <dt>Correo</dt>
+          <dd>contacto@marlowevance.com</dd>
+        </div>
+        <div>
+          <dt>Teléfono</dt>
+          <dd>+52 55 0000 0000</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; 2026 Marlowe &amp; Vance. Sitio de muestra, no es un despacho real.</footer>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaderno Sur, Revista independiente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EEE3;
+    --ink:#211D18;
+    --ink-dim:#736A5A;
+    --olive:#6E7A46;
+    --rule:rgba(33,29,24,.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Newsreader', ui-serif, Georgia, serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--olive); outline-offset:3px;}
+  .mono{font-family:'Space Mono', ui-monospace, monospace;}
+
+  header{border-bottom:2px solid var(--ink);}
+  .masthead{
+    max-width:1180px; margin:0 auto; padding:20px 32px 18px;
+    display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+    flex-wrap:wrap;
+  }
+  .masthead-title{font-size:clamp(1.8rem, 4vw, 2.6rem); font-weight:600; letter-spacing:-.01em;}
+  .masthead-meta{
+    font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:.04em;
+    color:var(--ink-dim); text-transform:uppercase; text-align:right;
+  }
+  .subnav{
+    border-top:1px solid var(--rule);
+    max-width:1180px; margin:0 auto; padding:12px 32px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .subnav-links{display:flex; gap:22px; font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:.04em; text-transform:uppercase;}
+  .subnav-links a{text-decoration:none; color:var(--ink);}
+  .back{font-family:'Space Mono', monospace; font-size:11.5px; color:var(--ink-dim); text-decoration:none; text-transform:uppercase; letter-spacing:.04em;}
+  .back:hover{color:var(--ink);}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  .feature{padding:48px 0 64px; border-bottom:1px solid var(--rule);}
+  .feature-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:center;}
+  .feature-tag{
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--olive); display:block; margin-bottom:16px;
+  }
+  .feature h1{font-size:clamp(2rem, 4vw, 3.1rem); line-height:1.1; font-weight:500; margin:0 0 18px;}
+  .feature .dek{font-size:1.1rem; color:var(--ink-dim); line-height:1.6; margin-bottom:22px; font-style:italic;}
+  .byline{font-family:'Space Mono', monospace; font-size:11.5px; color:var(--ink-dim); letter-spacing:.03em;}
+  .feature-image{aspect-ratio:4/5; overflow:hidden;}
+  .feature-image img{width:100%; height:100%; object-fit:cover;}
+
+  .bento{padding:64px 0; border-bottom:1px solid var(--rule);}
+  .bento-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:36px;}
+  .bento-head h2{font-size:1.5rem; font-weight:600;}
+  .bento-head span{font-family:'Space Mono', monospace; font-size:11px; color:var(--ink-dim); text-transform:uppercase;}
+  .bento-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:auto; gap:32px;
+  }
+  .article{grid-column:span 2;}
+  .article.lead{grid-column:span 2; grid-row:span 2;}
+  .article img{width:100%; aspect-ratio:16/10; object-fit:cover; margin-bottom:14px;}
+  .article.lead img{aspect-ratio:4/3;}
+  .article-tag{
+    font-family:'Space Mono', monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--olive);
+  }
+  .article h3{font-size:1.15rem; font-weight:500; line-height:1.35; margin:8px 0 6px;}
+  .article.lead h3{font-size:1.5rem;}
+  .article p{font-size:.92rem; color:var(--ink-dim); line-height:1.55;}
+  .article.text-only{grid-column:span 2; border-top:1px solid var(--rule); padding-top:18px;}
+
+  .quote{
+    padding:88px 0; text-align:center; border-bottom:1px solid var(--rule);
+  }
+  .quote blockquote{
+    margin:0 auto; max-width:34ch; font-size:clamp(1.5rem, 3vw, 2.1rem);
+    font-style:italic; line-height:1.35; font-weight:400;
+  }
+  .quote cite{
+    display:block; margin-top:24px; font-family:'Space Mono', monospace; font-size:11.5px;
+    font-style:normal; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.04em;
+  }
+
+  .index{padding:64px 0;}
+  .index h2{font-size:1.5rem; font-weight:600; margin-bottom:28px;}
+  .index-row{
+    display:flex; align-items:baseline; gap:20px; padding:16px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .index-no{font-family:'Space Mono', monospace; font-size:12px; color:var(--ink-dim); width:28px; flex-shrink:0;}
+  .index-title{flex:1; font-size:1.05rem;}
+  .index-author{font-family:'Space Mono', monospace; font-size:11.5px; color:var(--ink-dim); text-transform:uppercase; white-space:nowrap;}
+
+  .subscribe{background:var(--ink); color:var(--paper); text-align:center;}
+  .subscribe .wrap{padding:80px 32px;}
+  .subscribe h2{font-size:2rem; margin-bottom:14px;}
+  .subscribe p{color:rgba(242,238,227,.65); margin-bottom:26px;}
+  .subscribe form{display:flex; justify-content:center; gap:10px; max-width:380px; margin:0 auto; font-family:'Space Mono', monospace;}
+  .subscribe input{
+    flex:1; padding:12px 16px; border:1px solid rgba(242,238,227,.25); background:transparent; color:var(--paper); font-size:13px;
+  }
+  .subscribe button{
+    background:var(--olive); color:#fff; border:none; padding:0 20px; font-size:13px; cursor:pointer;
+  }
+
+  footer{padding:24px 32px; text-align:center; font-family:'Space Mono', monospace; font-size:11px; color:var(--ink-dim);}
+
+  @media (max-width:820px){
+    .feature-grid{grid-template-columns:1fr; gap:28px;}
+    .feature-image{order:-1;}
+    .bento-grid{grid-template-columns:1fr 1fr; gap:24px;}
+    .article, .article.lead, .article.text-only{grid-column:span 2;}
+    .article.lead{grid-row:auto;}
+    .masthead{flex-direction:column; align-items:flex-start; gap:8px;}
+    .masthead-meta{text-align:left;}
+    .subnav{flex-direction:column; align-items:flex-start; gap:10px;}
+    .subscribe form{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="masthead">
+    <span class="masthead-title">Cuaderno Sur</span>
+    <span class="masthead-meta">Edición 14<br>Agosto 2026</span>
+  </div>
+  <div class="subnav">
+    <nav class="subnav-links">
+      <a href="#portada">Portada</a>
+      <a href="#en-esta-edicion">En esta edición</a>
+      <a href="#suscribirse">Suscribirse</a>
+    </nav>
+    <a class="back" href="../index.html">&larr; Volver al muestrario</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="feature" id="portada">
+    <div class="feature-grid">
+      <div>
+        <span class="feature-tag">Portada</span>
+        <h1>Lo que queda cuando cierra la última imprenta del barrio</h1>
+        <p class="dek">Durante treinta años, la imprenta Hidalgo tipografió carteles para medio centro histórico. Hablamos con los tres empleados que quedan antes de que se apaguen las prensas.</p>
+        <span class="byline">Por Renata Ibarra &middot; 12 min de lectura</span>
+      </div>
+      <div class="feature-image">
+        <img src="../assets/images/cuaderno/hero.jpg" alt="Pila de revistas impresas sobre una mesa de madera">
+      </div>
+    </div>
+  </section>
+
+  <section class="bento" id="en-esta-edicion">
+    <div class="bento-head">
+      <h2>En esta edición</h2>
+      <span>7 artículos</span>
+    </div>
+    <div class="bento-grid">
+      <article class="article lead">
+        <img src="../assets/images/cuaderno/reading.jpg" alt="Persona leyendo junto a una ventana">
+        <span class="article-tag">Hábitos</span>
+        <h3>Leer despacio en una ciudad que no tiene tiempo</h3>
+        <p>Una crónica sobre los clubes de lectura que están apareciendo en cafés que cierran a medianoche.</p>
+      </article>
+      <article class="article">
+        <img src="../assets/images/cuaderno/print.jpg" alt="Textura de tinta sobre papel">
+        <span class="article-tag">Oficio</span>
+        <h3>La tinta que ya no se fabrica en el país</h3>
+        <p>Por qué los últimos talleres de serigrafía importan su materia prima desde hace una década.</p>
+      </article>
+      <article class="article">
+        <img src="../assets/images/cuaderno/hero.jpg" alt="Revistas apiladas">
+        <span class="article-tag">Archivo</span>
+        <h3>Diez portadas que definieron los noventa</h3>
+        <p>Una selección de tapas de revistas independientes que siguen citándose hoy.</p>
+      </article>
+      <article class="article text-only">
+        <span class="article-tag">Entrevista</span>
+        <h3>&laquo;El papel no compite con la pantalla, la complementa&raquo;</h3>
+        <p>Conversamos con una editora que dirigió cuatro revistas y ninguna sobrevivió más de cinco años, y por qué volvería a intentarlo.</p>
+      </article>
+      <article class="article text-only">
+        <span class="article-tag">Ensayo</span>
+        <h3>Escribir a mano en la era del dictado por voz</h3>
+        <p>Un argumento a favor de la letra imperfecta, en un número dedicado a lo que se pierde al automatizar.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="quote">
+    <blockquote>
+      &laquo;Una revista que no le pide nada al lector no está pidiendo suficiente.&raquo;
+      <cite>Renata Ibarra, editora fundadora</cite>
+    </blockquote>
+  </section>
+
+  <section class="index">
+    <h2>Índice completo, edición 14</h2>
+    <div class="index-row">
+      <span class="index-no">01</span>
+      <span class="index-title">Lo que queda cuando cierra la última imprenta del barrio</span>
+      <span class="index-author">R. Ibarra</span>
+    </div>
+    <div class="index-row">
+      <span class="index-no">02</span>
+      <span class="index-title">Leer despacio en una ciudad que no tiene tiempo</span>
+      <span class="index-author">D. Fuentes</span>
+    </div>
+    <div class="index-row">
+      <span class="index-no">03</span>
+      <span class="index-title">La tinta que ya no se fabrica en el país</span>
+      <span class="index-author">M. Ocampo</span>
+    </div>
+    <div class="index-row">
+      <span class="index-no">04</span>
+      <span class="index-title">Diez portadas que definieron los noventa</span>
+      <span class="index-author">Redacción</span>
+    </div>
+    <div class="index-row">
+      <span class="index-no">05</span>
+      <span class="index-title">&laquo;El papel no compite con la pantalla, la complementa&raquo;</span>
+      <span class="index-author">Entrevista</span>
+    </div>
+    <div class="index-row">
+      <span class="index-no">06</span>
+      <span class="index-title">Escribir a mano en la era del dictado por voz</span>
+      <span class="index-author">D. Fuentes</span>
+    </div>
+    <div class="index-row">
+      <span class="index-no">07</span>
+      <span class="index-title">Cartas de los lectores</span>
+      <span class="index-author">Redacción</span>
+    </div>
+  </section>
+</div>
+
+<section class="subscribe" id="suscribirse">
+  <div class="wrap">
+    <h2>Cuatro números al año, en papel</h2>
+    <p>Nada de newsletter diaria. Solo la revista, cuando está lista.</p>
+    <form onsubmit="return false">
+      <input type="email" placeholder="tu@correo.com" required>
+      <button type="submit">Suscribirme</button>
+    </form>
+  </div>
+</section>
+
+<footer>&copy; 2026 Cuaderno Sur. Sitio de muestra, no es una publicación real.</footer>
+
+</body>
+</html>
